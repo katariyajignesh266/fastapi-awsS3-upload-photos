@@ -1,0 +1,1 @@
+# fastapi-awsS3-upload-photos
