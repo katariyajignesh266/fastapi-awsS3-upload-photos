@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Image Upload Preview</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>Upload Image to S3</h2>
+
+        <input type="file" id="fileInput" accept="image/*">
+        <button onclick="uploadImage()">Upload</button>
+
+        <div id="preview"></div>
+    </div>
+
+    <script>
+        async function uploadImage() {
+            const input = document.getElementById("fileInput");
+            const preview = document.getElementById("preview");
+
+            if (!input.files.length) {
+                alert("Select an image first");
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append("file", input.files[0]);
+
+            preview.innerHTML = "Uploading... ⏳";
+
+            const response = await fetch("/upload", {
+                method: "POST",
+                body: formData
+            });
+
+            const result = await response.json();
+
+            if (result.status === "success") {
+                preview.innerHTML = `
+            <p>Upload Successful ✅</p>
+            <img src="${result.image_url}" class="preview-img">
+        `;
+            } else {
+                preview.innerHTML = "Upload failed ❌";
+            }
+        }
+    </script>
+
+</body>
+
+</html>
